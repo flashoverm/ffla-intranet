@@ -43,8 +43,9 @@ if( isset( $_GET["user"] ) ) {
 			$variables ['alertMessage'] = $engine->getName() . " bereits vorhanden";
 	
 		} else {
-			
-			$user->addAdditionalEngine($engine);
+		    if(! $update){
+		        $user->addAdditionalEngine($engine);
+		    }
 			$user->resetPrivilegeForEngine($engine, $enginePrivileges);
 			$user = $userDAO->save($user);
 			
